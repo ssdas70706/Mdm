@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>國軍 MDM</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; width: 100%; background-color: #72CC58; font-family: -apple-system, sans-serif; overflow: hidden; }
+    .container { display: flex; flex-direction: column; height: 100vh; text-align: center; }
+    
+    header { 
+      background: black; color: white; 
+      height: calc(50px + env(safe-area-inset-top)); 
+      display: flex; align-items: flex-end; justify-content: center; 
+      padding-bottom: 12px; font-weight: bold; font-size: 18px; 
+    }
+    
+    main { 
+      flex: 1; display: flex; flex-direction: column; 
+      justify-content: space-evenly; /* 自動撐開間距 */
+      padding: 5px 0; 
+    }
+    
+    .ios-ver { align-self: flex-end; padding-right: 20px; font-size: 14px; margin-top: -5px; }
+    .end-time { font-size: 24px; font-weight: 500; }
+    .mode-title { font-size: 88px; font-weight: 900; letter-spacing: 5px; margin: 5px 0; }
+    .live-clock { font-size: 52px; font-weight: bold; font-family: monospace; }
+    
+    .btn-box { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .mdm-btn { 
+      width: 88%; height: 58px; background: rgba(255,255,255,0.3); 
+      border-radius: 29px; display: flex; align-items: center; justify-content: center; 
+      font-size: 21px; font-weight: 500; 
+    }
+    
+    .white-card { 
+      background: white; width: 82%; margin: 0 auto; padding: 28px 0; 
+      border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    }
+    .white-card p { margin: 2px 0; font-size: 25px; font-weight: bold; }
+    .sn-code { font-size: 42px; font-weight: 900; margin-top: 5px; }
+    
+    footer { font-size: 15px; line-height: 1.6; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .red { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>國軍 MDM V8.1</header>
+    <main>
+      <div class="ios-ver">iOS:26.3</div>
+      <div class="end-time">結束時間:115/2/27 18:00</div>
+      <div class="mode-title">任務模式</div>
+      <div class="live-clock" id="clock">--/-- --:--:--</div>
+      <div class="btn-box">
+        <div class="mdm-btn"><span style="color:#48FF00; margin-right:8px;">●</span> 上鎖：進入管制模式</div>
+        <div class="mdm-btn"><span style="color:#FF2D2D; margin-right:8px;">●</span> 解鎖：離開管制模式</div>
+      </div>
+      <div class="white-card">
+        <p>國軍營內民用通信</p><p>資訊器材管制標籤</p>
+        <div class="sn-code">C228919127</div>
+      </div>
+      <footer>
+        <p>上鎖時間：115/02/08 02:25:35</p>
+        <p>設定檔：V2.0 (02/22 15:35:58)</p>
+        <p class="red">仿冒必究</p>
+      </footer>
+    </main>
+  </div>
+  <script>
+    function update() {
+      const n = new Date();
+      const pad = (v) => String(v).padStart(2, '0');
+      document.getElementById('clock').textContent = 
+        `${pad(n.getMonth()+1)}/${pad(n.getDate())} ${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;
+    }
+    setInterval(update, 1000); update();
+  </script>
+</body>
+</html>
